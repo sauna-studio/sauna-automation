@@ -13,7 +13,7 @@ private struct RecheckDirectory: WorkspaceDirectoryLookup {
     }
 }
 
-private actor RevocationFixture: WorkspaceEmploymentRevocationStore {
+actor RevocationFixture: WorkspaceEmploymentRevocationStore {
     private var current: WorkspaceEmploymentSnapshot?
     private let cancelAfterCommit: Bool
     private let loseCommitResponse: Bool
