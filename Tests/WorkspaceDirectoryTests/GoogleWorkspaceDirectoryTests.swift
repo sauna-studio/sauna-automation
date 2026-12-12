@@ -6,6 +6,15 @@ import Testing
 @testable import WorkspaceDirectory
 
 struct GoogleWorkspaceDirectoryTests {
+    @Test func directoryScopesMatchTheReadOnlyOAuthURIs() {
+        typealias Scope = GoogleWorkspaceDirectory.Scope
+        #expect(Scope.userReadOnly.rawValue == "https://www.googleapis.com/auth/admin.directory.user.readonly")
+        #expect(Scope.groupMembershipReadOnly.rawValue == "https://www.googleapis.com/auth/admin.directory.group.member.readonly")
+        #expect(Scope(rawValue: "https://www.googleapis.com/auth/admin.directory.user") == nil)
+        #expect(Scope(rawValue: "https://www.googleapis.com/auth/admin.directory.group.member") == nil)
+        #expect(Scope(rawValue: "https://www.googleapis.com/auth/cloud-platform") == nil)
+    }
+
     @Test func requestsOnlyFieldsAndScopesNeededForEligibility() async throws {
         let directory = GoogleWorkspaceDirectory(accessToken: { scope in
             switch scope {
