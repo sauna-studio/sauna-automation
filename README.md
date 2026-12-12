@@ -26,4 +26,6 @@ Workspace社員確認のローカル検証は Swift 6 / macOS 15以上で `swift
 
 定期再確認の処理は、Directoryが非適格と確定した場合にだけ失効を要求します。適格または照会不能という結果で権限を付与・延長しません。Sauna側の呼び出し元は、開始時に再利用しないリビジョンを予約し、失効と監査を同じトランザクションで行う必要があります。更新後にエラーが返った場合は、永続状態を再確認します。Sauna APIの永続化・定期実行は後続です。
 
+`swift test --filter DirectoryRecheckTests` では、模擬HTTP応答をDirectory RESTアダプターに渡し、社員資格の再確認から合成ストアでの失効と監査までを検証します。権限不足、所属が不明な応答、再試行上限に達した障害では書き込みを行いません。所属グループの離脱やユーザーの不在が確定した場合は、同じリビジョンを再処理しても失効と監査は1回です。実テナントや実DBには接続しません。
+
 [AGENTS.md](AGENTS.md) と [CONTRIBUTING.md](CONTRIBUTING.md) に従い、Issueの依存関係を満たしてから独立Review Agentを並行起動して実装します。共通規則適用元: [sauna-studio/.github@075c6695309d](https://github.com/sauna-studio/.github/tree/075c6695309d28baad2dc1391d7d3821b81142cc)。
